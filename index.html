@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>해운대 빛축제</title>
+
+    <style>
+      * {
+        padding: 0px;
+        margin: 0px;
+        list-style: none;
+      }
+
+      main {
+        width: 1000px;
+        overflow: hidden;
+      }
+
+      header {
+        float: left;
+        width: 200px;
+        height: 670px;
+        background-color: #bbbbbb;
+        margin-right: 10px;
+      }
+      .logo {
+        background-color: #ffffff;
+      }
+      .logo img {
+        width: 200px;
+        height: 40px;
+      }
+
+      a {
+        text-decoration: none;
+      }
+
+      .menu {
+        width: 100%;
+        text-align: center;
+      }
+
+      .navi {
+        background-color: #333333;
+      }
+      .navi > li > a {
+        color: #eeeeee;
+        width: 100%;
+        font-size: X-large;
+        font-weight: 500;
+      }
+      .navi ul {
+        display: none;
+      }
+
+      .navi > li:hover {
+        background-color: #777777;
+      }
+
+      .navi > li:hover ul {
+        background-color: #888888;
+        font-size: large;
+        font-weight: 500;
+        display: block;
+        color: #ffffff;
+      }
+
+      .body-wrap {
+        float: right;
+        width: 790px;
+      }
+      .img-slide {
+        position: relative;
+        width: 100%;
+        height: 350px;
+        overflow: hidden;
+        margin-bottom: 10px;
+      }
+
+      .img-slide a > img {
+        height: 100%;
+      }
+
+      .img-slide > a {
+        position: absolute;
+        left: 0;
+        top: 0;
+      }
+      .text {
+        position: absolute;
+        background-color: #ffcc338a;
+        left: 50%;
+        top: 50%;
+        margin: -40px -180px;
+        padding: 16px 100px;
+        color: black;
+        font-size: x-large;
+        font-weight: bolder;
+      }
+
+      .content {
+        width: 100%;
+        height: 200px;
+        position: relative;
+        display: flex;
+        justify-content: space-between;
+      }
+
+      .content > div:nth-of-type(1) {
+        width: 60%;
+      }
+      .content > div:nth-of-type(2) {
+        width: 20%;
+        margin: 0 10px;
+      }
+      .content > div:nth-of-type(3) {
+        width: 20%;
+      }
+
+      .tab-menu {
+        display: flex;
+      }
+
+      .cg li a img {
+        display: none;
+      }
+
+      .notice,
+      .gallery {
+        width: 30%;
+        border-style: solid;
+        padding: 2px 10px 2px;
+        border-width: 1px;
+        border-color: #bbbbbb;
+      }
+
+      .notice > li,
+      .gallery > li {
+        color: black;
+        font-size: 16px;
+        font-weight: bold;
+        text-align: center;
+      }
+
+      .notice:hover,
+      .gallery:hover {
+        background-color: #bbbbbb;
+      }
+
+      .notice:active,
+      .gallery:active {
+        background-color: #bbbbbb;
+      }
+
+      .notice:active >,
+      .gallery:active > {
+        background-color: #bbbbbb;
+      }
+
+      .content-board {
+        display: flex;
+        position: absolute;
+        margin: 30px 0px 0px 0px;
+        padding: 10px 0px 0px 10px;
+        width: 450px;
+        height: 158px;
+        z-index: 99;
+        border-style: solid;
+        border-width: 1px;
+        border-color: #bbbbbb;
+      }
+
+      .content-notice {
+        width: 100%;
+      }
+
+      .content-notice span {
+        float: right;
+        margin-right: 20px;
+      }
+
+      .content-board li:nth-child(even) {
+        background-color: #bbbbbb;
+      }
+
+      .banner,
+      .direct {
+        display: block;
+        overflow: hidden;
+        text-align: center;
+      }
+
+      .direct p {
+        position: absolute;
+        font-size: 14px;
+        font-weight: bolder;
+        margin: -120px 30px;
+        padding: 10px 20px;
+        text-align: center;
+        background-color: rgba(0, 0, 0, 0.678);
+        color: white;
+      }
+      .banner p {
+        position: absolute;
+        font-size: 14px;
+        font-weight: bolder;
+        margin: -120px 45px;
+        padding: 10px 20px;
+        text-align: center;
+        background-color: rgba(0, 0, 0, 0.678);
+        color: white;
+      }
+      footer {
+        margin-top: 10px;
+        background-color: #bbbbbb;
+        width: 100%;
+        height: 100px;
+        display: flex;
+        justify-content: space-between;
+      }
+
+      footer > div:nth-of-type(1) {
+        width: 30%;
+      }
+
+      .footer-logo {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-left: 10px;
+      }
+
+      .footer-group {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-around;
+        padding: 20px;
+        margin: 0 auto;
+      }
+
+      .footer-menu {
+        display: flex;
+        justify-content: space-around;
+        margin: 0 auto;
+      }
+
+      .footer-menu-tab {
+        padding-left: 50px;
+      }
+
+      .copyRighter {
+        margin-left: 50px;
+      }
+
+      .copy {
+        font-size: 14px;
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="logo">
+          <a href="#"><img src="../common/logo.png" /></a>
+        </div>
+
+        <nav class="menu">
+          <ul class="navi">
+            <li>
+              <a href="#">이용안내</a>
+              <ul class="subMenu">
+                <li>이용방법</li>
+                <li>이용시간</li>
+                <li>이용요금</li>
+              </ul>
+            </li>
+
+            <li>
+              <a href="#">이벤트 정보</a>
+              <ul class="subMenu">
+                <li>현장이벤트</li>
+                <li>온라인이벤트</li>
+                <li>이벤트예약</li>
+              </ul>
+            </li>
+            <li>
+              <a href="#">프로그램</a>
+              <ul class="subMenu">
+                <li>프로그램안내</li>
+                <li>온라인예약</li>
+                <li>단체예약상담</li>
+              </ul>
+            </li>
+            <li>
+              <a href="#">고객센터</a>
+              <ul class="subMenu">
+                <li>공지사항</li>
+                <li>자주묻는질문</li>
+                <li>자료실</li>
+              </ul>
+            </li>
+          </ul>
+        </nav>
+      </header>
+
+      <div class="body-wrap">
+        <div class="img-slide">
+          <a href="#"
+            ><img src="../common/img1.jpg" />
+            <p class="text">해운대빛축제 1</p></a
+          >
+          <a href="#"
+            ><img src="../common/img2.jpg" />
+            <p class="text">해운대빛축제 2</p></a
+          >
+          <a href="#"
+            ><img src="../common/img3.jpg" />
+            <p class="text">해운대빛축제 3</p></a
+          >
+        </div>
+
+        <div class="content">
+          <div class="content-box">
+            <ul class="tab-menu">
+              <a class="notice" href="#"><li>공지사항</li></a>
+              <div class="content-board">
+                <ul class="content-notice">
+                  <li>
+                    <a href="#">
+                      해변에서 펼쳐지는 노래공연 <span>2025.10.13</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="#"
+                      >야경과 빛공연 관람하기 <span>2025.10.13</span></a
+                    >
+                  </li>
+                  <li>
+                    <a href="#"
+                      >불꽃놀이 이벤트를 신청하세요 <span>2025.10.13</span></a
+                    >
+                  </li>
+
+                  <li>
+                    <a href="#"> 단체관람 안내 <span>2025.10.13</span></a>
+                  </li>
+                </ul>
+              </div>
+              <a class="gallery" href="#"><li>갤러리</li></a>
+              <div class="content-gallery">
+                <ul class="cg">
+                  <li>
+                    <a href="#"><img src="../common/icon1.jpg" /></a>
+                  </li>
+                  <li>
+                    <a href="#"><img src="../common/icon2.jpg" /></a>
+                  </li>
+                  <li>
+                    <a href="#"><img src="../common/icon3.jpg" /></a>
+                  </li>
+                </ul>
+              </div>
+            </ul>
+          </div>
+
+          <div class="banner">
+            <a href="#"
+              ><img src="../common/banner.jpg" width="150" height="200" />
+              <p>배너</p></a
+            >
+          </div>
+
+          <div class="direct">
+            <a href="#"
+              ><img src="../common/direct.jpg" width="150" height="200" />
+              <p>바로가기</p></a
+            >
+          </div>
+        </div>
+        <footer>
+          <div class="footer-logo">
+            <a href="#"><img src="../common/logo.png" width="200" /></a>
+          </div>
+
+          <div class="footer-group">
+            <div class="footer-menu">
+              <a class="footer-menu-tab" href="#">하단메뉴 1</a>
+              <a class="footer-menu-tab" href="#">하단메뉴 2</a>
+              <a class="footer-menu-tab" href="#">하단메뉴 3</a>
+            </div>
+
+            <div class="copyRighter">
+              <p class="copy">COPYRIGHT © by WEBDESIGN. ALL RIGHTS RESERVED</p>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </body>
+</html>
